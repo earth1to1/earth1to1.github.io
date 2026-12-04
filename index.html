@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth1to1 — Земля в Minecraft, блок за блоком</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Russo+One&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080a;
+  --bg2:#080d12;
+  --green:#4ade80;
+  --green-2:#22c55e;
+  --blue:#38bdf8;
+  --text:#e6edf3;
+  --muted:#8b9bab;
+  --line:rgba(255,255,255,.08);
+  --card:rgba(255,255,255,.025);
+  --pixel:'Press Start 2P',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Manrope',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 10%,transparent 80%);
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 10%,transparent 80%);
+}
+a{color:inherit}
+img,canvas{display:block}
+
+/* ---------- HEADER ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 40px;
+  background:rgba(5,8,10,.6);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{flex-shrink:0;filter:drop-shadow(0 0 10px rgba(74,222,128,.35))}
+.logo-text{font-family:var(--pixel);font-size:11px;letter-spacing:.06em;line-height:1.5;color:#fff}
+.logo-text small{display:block;font-size:8px;color:var(--green);letter-spacing:.12em;margin-top:4px}
+nav{display:flex;align-items:center;gap:30px}
+nav a{
+  font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;
+  transition:color .18s;position:relative;
+}
+nav a:hover{color:#fff}
+nav a::after{
+  content:'';position:absolute;left:0;right:100%;bottom:-6px;height:2px;
+  background:var(--green);transition:right .25s ease;
+}
+nav a:hover::after{right:0}
+.nav-cta{
+  padding:10px 20px;border-radius:10px;font-size:13px;font-weight:800;
+  background:linear-gradient(180deg,#5be38d,#22b45c);color:#04170c;text-decoration:none;
+  box-shadow:0 6px 18px rgba(45,212,120,.22),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .18s,box-shadow .18s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(45,212,120,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;z-index:1;
+  max-width:1440px;margin:0 auto;
+  min-height:100vh;
+  display:grid;grid-template-columns:1.02fr 1fr;
+  gap:40px;align-items:center;
+  padding:130px 48px 70px;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 16px;border-radius:100px;
+  background:rgba(74,222,128,.07);
+  border:1px solid rgba(74,222,128,.22);
+  font-family:var(--pixel);font-size:8px;letter-spacing:.1em;color:var(--green);
+  margin-bottom:28px;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 0 rgba(74,222,128,.7);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}
+  70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}
+  100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}
+}
+h1{
+  font-family:'Russo One',sans-serif;
+  font-size:clamp(2.1rem,4.3vw,3.9rem);
+  line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;
+}
+h1 .accent{
+  background:linear-gradient(100deg,#6ee7a0,#22c55e 45%,#38bdf8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{
+  margin-top:24px;max-width:520px;
+  font-size:clamp(.95rem,1.25vw,1.1rem);line-height:1.65;color:var(--muted);font-weight:400;
+}
+.hero p.lead b{color:var(--text);font-weight:700}
+.hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 28px;border-radius:12px;
+  font-family:inherit;font-size:15px;font-weight:800;text-decoration:none;
+  border:1px solid transparent;cursor:pointer;transition:.2s;
+}
+.btn-primary{
+  background:linear-gradient(180deg,#5be38d,#22b45c);color:#04170c;
+  box-shadow:0 8px 24px rgba(45,212,120,.25),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(45,212,120,.36),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{
+  background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:var(--text);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.26)}
+.hero-mini{
+  display:flex;gap:34px;margin-top:48px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding-top:26px;
+}
+.hero-mini div span{display:block;font-family:var(--pixel);font-size:13px;color:#fff;line-height:1.4}
+.hero-mini div small{display:block;font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
+
+/* ---------- GLOBE ---------- */
+.globe-wrap{
+  position:relative;width:100%;max-width:640px;aspect-ratio:1/1;justify-self:center;
+}
+.globe-wrap::before{
+  content:'';position:absolute;inset:-14%;pointer-events:none;
+  background:radial-gradient(circle,rgba(74,222,128,.12),rgba(56,189,248,.05) 45%,transparent 68%);
+  filter:blur(24px);
+}
+#globe{
+  position:relative;width:100%;height:100%;cursor:grab;
+  opacity:0;transition:opacity 1.1s ease;
+}
+#globe.ready{opacity:1}
+#globe:active{cursor:grabbing}
+.globe-loading{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--pixel);font-size:9px;letter-spacing:.12em;color:var(--muted);
+  transition:opacity .6s;
+}
+.globe-loading.hide{opacity:0}
+.globe-hint{
+  position:absolute;left:50%;bottom:2%;transform:translateX(-50%);
+  font-family:var(--pixel);font-size:7px;letter-spacing:.14em;color:rgba(139,155,171,.55);
+  white-space:nowrap;
+}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative;z-index:1}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.sec{padding:110px 0}
+.label{
+  display:inline-block;font-family:var(--pixel);font-size:8px;letter-spacing:.16em;
+  color:var(--green);margin-bottom:20px;
+}
+h2{
+  font-family:'Russo One',sans-serif;
+  font-size:clamp(1.6rem,2.9vw,2.5rem);
+  line-height:1.15;text-transform:uppercase;letter-spacing:-.005em;
+}
+.sec-sub{margin-top:16px;color:var(--muted);max-width:600px;line-height:1.65;font-size:1rem}
+
+/* stats strip */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.012)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:38px 26px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{
+  display:block;font-family:'Russo One',sans-serif;font-size:clamp(1.3rem,2.2vw,1.9rem);
+  color:#fff;line-height:1;
+}
+.stat b em{font-style:normal;color:var(--green)}
+.stat span{display:block;margin-top:12px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 30px;
+  transition:.25s;position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;
+  background:radial-gradient(600px circle at var(--mx,50%) var(--my,0%),rgba(74,222,128,.08),transparent 45%);
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(74,222,128,.28)}
+.card:hover::before{opacity:1}
+.card-icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);
+  margin-bottom:22px;font-size:20px;
+}
+.card h3{font-size:1.08rem;font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
+.card p{font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px}
+.step{padding:0 26px;border-left:1px solid var(--line);position:relative}
+.step:first-child{border-left:none;padding-left:0}
+.step::before{
+  content:'';position:absolute;left:-1px;top:0;width:1px;height:0;
+  background:linear-gradient(180deg,var(--green),transparent);transition:height .5s;
+}
+.step:hover::before{height:100%}
+.step-num{font-family:var(--pixel);font-size:10px;color:var(--green);letter-spacing:.1em;margin-bottom:18px}
+.step h4{font-size:1rem;font-weight:800;margin-bottom:10px}
+.step p{font-size:13.5px;line-height:1.6;color:var(--muted)}
+
+/* progress */
+.progress-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.total{
+  margin-top:36px;padding:26px;border-radius:16px;
+  background:linear-gradient(140deg,rgba(74,222,128,.08),rgba(56,189,248,.04));
+  border:1px solid rgba(74,222,128,.2);
+}
+.total .num{font-family:'Russo One',sans-serif;font-size:2.2rem;color:var(--green);line-height:1}
+.total .num small{font-size:.5em;color:var(--muted);margin-left:6px}
+.total p{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+.rows{display:flex;flex-direction:column;gap:22px}
+.row-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.row-top span{font-size:14px;font-weight:700}
+.row-top em{font-style:normal;font-family:var(--pixel);font-size:9px;color:var(--muted);letter-spacing:.06em}
+.track{height:7px;border-radius:100px;background:rgba(255,255,255,.06);overflow:hidden;position:relative}
+.fill{
+  height:100%;border-radius:100px;position:relative;
+  background:linear-gradient(90deg,#22c55e,#6ee7a0);
+  box-shadow:0 0 12px rgba(74,222,128,.6);
+  animation:grow 1.4s cubic-bezier(.2,.8,.3,1) both;
+}
+.fill::after{
+  content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:5px;height:5px;border-radius:50%;background:#d9fbe8;box-shadow:0 0 10px #6ee7a0;
+}
+@keyframes grow{from{width:0!important}}
+
+/* join */
+.join-card{
+  border-radius:26px;padding:70px 60px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(74,222,128,.11),rgba(56,189,248,.05) 55%,rgba(255,255,255,.02));
+  border:1px solid rgba(74,222,128,.22);
+}
+.join-card::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:38px 38px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0%,#000,transparent 72%);
+  mask-image:radial-gradient(circle at 50% 0%,#000,transparent 72%);
+}
+.join-card > *{position:relative;z-index:1}
+.join-card h2{max-width:640px;margin:0 auto}
+.join-card p{color:var(--muted);margin:20px auto 0;max-width:520px;line-height:1.65}
+.ip{
+  margin:38px auto 0;display:inline-flex;align-items:center;gap:18px;
+  padding:16px 20px 16px 26px;border-radius:14px;
+  background:rgba(0,0,0,.4);border:1px dashed rgba(74,222,128,.35);
+  cursor:pointer;font-family:inherit;transition:.2s;
+}
+.ip:hover{border-color:var(--green);background:rgba(0,0,0,.6)}
+.ip-label{font-family:var(--pixel);font-size:7px;letter-spacing:.14em;color:var(--muted);text-align:left}
+.ip-value{font-family:var(--pixel);font-size:12px;color:#fff;display:block;margin-top:8px;letter-spacing:.02em}
+.ip-copy{
+  font-size:11px;font-weight:800;letter-spacing:.06em;color:#04170c;
+  background:var(--green);padding:9px 14px;border-radius:8px;transition:.2s;white-space:nowrap;
+}
+.ip.copied .ip-copy{background:#d9fbe8}
+.join-actions{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px 0 40px;margin-top:40px;position:relative;z-index:1}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.foot-links{display:flex;gap:26px;flex-wrap:wrap}
+.foot-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .18s}
+.foot-links a:hover{color:#fff}
+.foot-note{font-size:11.5px;color:rgba(139,155,171,.6);line-height:1.6;max-width:420px}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1100px){
+  .steps{grid-template-columns:repeat(2,1fr);gap:36px 0}
+  .step{padding:0 24px}
+  .step:nth-child(3){border-left:none;padding-left:0}
+}
+@media(max-width:980px){
+  header{padding:14px 20px}
+  nav a:not(.nav-cta){display:none}
+  .hero{grid-template-columns:1fr;padding:118px 24px 60px;gap:10px;min-height:auto}
+  .globe-wrap{max-width:420px;margin:10px auto 0;order:2}
+  .hero-text{order:1}
+  .hero-mini{gap:26px;margin-top:36px}
+  .sec{padding:80px 0}
+  .wrap{padding:0 24px}
+  .cards{grid-template-columns:1fr;margin-top:40px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .progress-grid{grid-template-columns:1fr;gap:44px}
+  .join-card{padding:52px 26px}
+  .steps{grid-template-columns:1fr;gap:32px}
+  .step{border-left:none;padding-left:0}
+  .step::before{display:none}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+  .hero-mini div span{font-size:11px}
+  .ip{flex-direction:column;gap:12px;padding:20px;width:100%}
+  .ip-label{text-align:center}
+  .globe-wrap{max-width:330px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <a href="#top" class="logo">
+    <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true">
+      <polygon points="13,0 26,7.5 13,15 0,7.5" fill="#6ee7a0"/>
+      <polygon points="0,7.5 13,15 13,30 0,22.5" fill="#22a05a"/>
+      <polygon points="26,7.5 13,15 13,30 26,22.5" fill="#177a45"/>
+    </svg>
+    <span class="logo-text">EARTH1TO1<small>PROJECT</small></span>
+  </a>
+  <nav>
+    <a href="#about">О проекте</a>
+    <a href="#how">Как это работает</a>
+    <a href="#progress">Прогресс</a>
+    <a href="#join" class="nav-cta">Играть</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <div class="badge"><span class="dot"></span> LIVE · 4 812 БИЛДЕРОВ ОНЛАЙН</div>
+    <h1>Земля.<br><span class="accent">Блок за блоком.</span></h1>
+    <p class="lead">
+      Мы строим планету Земля в Minecraft в масштабе <b>1:1</b>. Один блок — один метр.
+      Каждый город, каждая гора, каждый океан. Вращайте глобус справа — это наша карта.
+    </p>
+    <div class="hero-actions">
+      <a href="#join" class="btn btn-primary">Начать строить →</a>
+      <a href="#how" class="btn btn-ghost">Как это работает</a>
+    </div>
+    <div class="hero-mini">
+      <div><span>1 блок</span><small>= 1 метр</small></div>
+      <div><span>510 072 000</span><small>км² поверхности</small></div>
+      <div><span>14 200</span><small>участников</small></div>
+    </div>
+  </div>
+
+  <div class="globe-wrap">
+    <canvas id="globe"></canvas>
+    <div class="globe-loading" id="globeLoading">ЗАГРУЗКА ПЛАНЕТЫ…</div>
+    <div class="globe-hint">ТЯНИТЕ · КРУТИТЕ · ПРИБЛИЖАЙТЕ</div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b>1:1</b><span>масштаб мира</span></div>
+      <div class="stat"><b>8 849<em> м</em></b><span>высота Эвереста в блоках</span></div>
+      <div class="stat"><b>14 200+</b><span>билдеров в команде</span></div>
+      <div class="stat"><b>0.00004<em>%</em></b><span>построено на сегодня</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <span class="label">01 — О ПРОЕКТЕ</span>
+    <h2>Планета в кубиках</h2>
+    <p class="sec-sub">
+      Earth1to1 — это попытка воссоздать реальную Землю внутри Minecraft без компромиссов
+      по масштабу. Не «вдохновлённая» карта, не уменьшенная копия — а точная поверхность
+      планеты, где каждый блок соответствует одному квадратному метру.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">📐</div>
+        <h3>Масштаб 1:1</h3>
+        <p>Каждый блок — один метр реальной поверхности. Расстояние от Москвы до Петербурга
+           здесь ровно 635 километров блоков. Без телепортов и сжатий.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛰️</div>
+        <h3>Данные со спутников</h3>
+        <p>Рельеф строится по Copernicus DEM и SRTM, береговые линии — по OpenStreetMap,
+           застройка и дороги — по спутниковым снимкам высокого разрешения.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>Живой мир</h3>
+        <p>Не только рельеф: реки, дороги, кварталы, леса и поля. Всё, что можно увидеть
+           на Земле из окна самолёта, можно будет увидеть и здесь.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="sec" id="how" style="padding-top:0">
+  <div class="wrap">
+    <span class="label">02 — ПАЙПЛАЙН</span>
+    <h2>Как рождается континент</h2>
+    <p class="sec-sub">Четыре шага от спутниковых данных до блока, который вы поставите вручную.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Сбор данных</h4>
+        <p>Стягиваем DEM-высоты, OSM-векторы и спутниковые снимки в единую геосетку с шагом 1 метр.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Генерация рельефа</h4>
+        <p>Алгоритм переводит высоты в блоки, восстанавливает русла рек, леса и границы полей.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Детализация</h4>
+        <p>Билдеры вручную достраивают города: улицы, дома, парки, вокзалы. Начинаем с Европы.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Жизнь</h4>
+        <p>Транспорт, экономика, ивенты и экспансия в новые регионы силами сообщества.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRESS ============ -->
+<section class="sec" id="progress" style="padding-top:0">
+  <div class="wrap">
+    <div class="progress-grid">
+      <div>
+        <span class="label">03 — ПРОГРЕСС</span>
+        <h2>Мы только начали</h2>
+        <p class="sec-sub">
+          Честная статистика. Земля огромна — 510 миллионов квадратных километров.
+          Даже с тысячами билдеров это дело десятилетий. Но каждый блок на счету.
+        </p>
+        <div class="total">
+          <div class="num">0.00004<small>%</small></div>
+          <p>Построено от общей площади планеты. Дальше — только быстрее: генератор рельефа
+             ускоряет работу каждую неделю.</p>
+        </div>
+      </div>
+
+      <div class="rows">
+        <div>
+          <div class="row-top"><span>Европа</span><em>0.00012%</em></div>
+          <div class="track"><div class="fill" style="width:14px;animation-delay:.05s"></div></div>
+        </div>
+        <div>
+          <div class="row-top"><span>Азия</span><em>0.00009%</em></div>
+          <div class="track"><div class="fill" style="width:11px;animation-delay:.15s"></div></div>
+        </div>
+        <div>
+          <div class="row-top"><span>Северная Америка</span><em>0.00006%</em></div>
+          <div class="track"><div class="fill" style="width:8px;animation-delay:.25s"></div></div>
+        </div>
+        <div>
+          <div class="row-top"><span>Южная Америка</span><em>0.00004%</em></div>
+          <div class="track"><div class="fill" style="width:6px;animation-delay:.35s"></div></div>
+        </div>
+        <div>
+          <div class="row-top"><span>Африка</span><em>0.00002%</em
