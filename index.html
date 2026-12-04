@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0041)file:///C:/Users/Honor/Desktop/index.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Earth1to1 — Земля в Minecraft, блок за блоком</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Russo+One&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Earth1to1 — Земля в Minecraft, блок за блоком_files/css2" rel="stylesheet">
 <style>
 :root{
   --bg:#05080a;
@@ -328,19 +328,19 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;margin-top:40px;posi
 
 <!-- ============ HEADER ============ -->
 <header>
-  <a href="#top" class="logo">
+  <a href="file:///C:/Users/Honor/Desktop/index.html#top" class="logo">
     <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true">
-      <polygon points="13,0 26,7.5 13,15 0,7.5" fill="#6ee7a0"/>
-      <polygon points="0,7.5 13,15 13,30 0,22.5" fill="#22a05a"/>
-      <polygon points="26,7.5 13,15 13,30 26,22.5" fill="#177a45"/>
+      <polygon points="13,0 26,7.5 13,15 0,7.5" fill="#6ee7a0"></polygon>
+      <polygon points="0,7.5 13,15 13,30 0,22.5" fill="#22a05a"></polygon>
+      <polygon points="26,7.5 13,15 13,30 26,22.5" fill="#177a45"></polygon>
     </svg>
     <span class="logo-text">EARTH1TO1<small>PROJECT</small></span>
   </a>
   <nav>
-    <a href="#about">О проекте</a>
-    <a href="#how">Как это работает</a>
-    <a href="#progress">Прогресс</a>
-    <a href="#join" class="nav-cta">Играть</a>
+    <a href="file:///C:/Users/Honor/Desktop/index.html#about">О проекте</a>
+    <a href="file:///C:/Users/Honor/Desktop/index.html#how">Как это работает</a>
+    <a href="file:///C:/Users/Honor/Desktop/index.html#progress">Прогресс</a>
+    <a href="file:///C:/Users/Honor/Desktop/index.html#join" class="nav-cta">Играть</a>
   </nav>
 </header>
 
@@ -354,8 +354,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;margin-top:40px;posi
       Каждый город, каждая гора, каждый океан. Вращайте глобус справа — это наша карта.
     </p>
     <div class="hero-actions">
-      <a href="#join" class="btn btn-primary">Начать строить →</a>
-      <a href="#how" class="btn btn-ghost">Как это работает</a>
+      <a href="file:///C:/Users/Honor/Desktop/index.html#join" class="btn btn-primary">Начать строить →</a>
+      <a href="file:///C:/Users/Honor/Desktop/index.html#how" class="btn btn-ghost">Как это работает</a>
     </div>
     <div class="hero-mini">
       <div><span>1 блок</span><small>= 1 метр</small></div>
@@ -365,8 +365,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;margin-top:40px;posi
   </div>
 
   <div class="globe-wrap">
-    <canvas id="globe"></canvas>
-    <div class="globe-loading" id="globeLoading">ЗАГРУЗКА ПЛАНЕТЫ…</div>
+    <canvas id="globe" data-engine="three.js r160" width="412" height="412" style="touch-action: none;" class="ready"></canvas>
+    <div class="globe-loading hide" id="globeLoading">ЗАГРУЗКА ПЛАНЕТЫ…</div>
     <div class="globe-hint">ТЯНИТЕ · КРУТИТЕ · ПРИБЛИЖАЙТЕ</div>
   </div>
 </section>
@@ -485,4 +485,391 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;margin-top:40px;posi
           <div class="track"><div class="fill" style="width:6px;animation-delay:.35s"></div></div>
         </div>
         <div>
-          <div class="row-top"><span>Африка</span><em>0.00002%</em
+          <div class="row-top"><span>Африка</span><em>0.00002%</em></div>
+          <div class="track"><div class="fill" style="width:4px;animation-delay:.45s"></div></div>
+        </div>
+        <div>
+          <div class="row-top"><span>Австралия и Океания</span><em>0.00001%</em></div>
+          <div class="track"><div class="fill" style="width:3px;animation-delay:.55s"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="sec" id="join" style="padding-top:0">
+  <div class="wrap">
+    <div class="join-card">
+      <span class="label">04 — ПРИСОЕДИНЯЙСЯ</span>
+      <h2>Стройка начинается с одного блока</h2>
+      <p>Выберите свой регион, получите участок и начните строить свой город.
+         Сервер открыт 24/7, регистрация — в Discord.</p>
+
+      <button class="ip" id="ipBtn" type="button" aria-label="Скопировать IP сервера">
+        <span>
+          <span class="ip-label">IP СЕРВЕРА</span>
+          <span class="ip-value">play.earth1to1.world</span>
+        </span>
+        <span class="ip-copy" id="ipCopy">КОПИРОВАТЬ</span>
+      </button>
+
+      <div class="join-actions">
+        <a href="file:///C:/Users/Honor/Desktop/index.html#" class="btn btn-primary">Войти в Discord</a>
+        <a href="file:///C:/Users/Honor/Desktop/index.html#" class="btn btn-ghost">Правила проекта</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="file:///C:/Users/Honor/Desktop/index.html#top" class="logo">
+        <svg width="22" height="26" viewBox="0 0 26 30" aria-hidden="true">
+          <polygon points="13,0 26,7.5 13,15 0,7.5" fill="#6ee7a0"></polygon>
+          <polygon points="0,7.5 13,15 13,30 0,22.5" fill="#22a05a"></polygon>
+          <polygon points="26,7.5 13,15 13,30 26,22.5" fill="#177a45"></polygon>
+        </svg>
+        <span class="logo-text">EARTH1TO1<small>PROJECT</small></span>
+      </a>
+      <div class="foot-links">
+        <a href="file:///C:/Users/Honor/Desktop/index.html#about">О проекте</a>
+        <a href="file:///C:/Users/Honor/Desktop/index.html#how">Пайплайн</a>
+        <a href="file:///C:/Users/Honor/Desktop/index.html#progress">Прогресс</a>
+        <a href="file:///C:/Users/Honor/Desktop/index.html#">Discord</a>
+        <a href="file:///C:/Users/Honor/Desktop/index.html#">GitHub</a>
+      </div>
+      <p class="foot-note">
+        Фанатский проект. Не является официальным продуктом Minecraft.
+        Не одобрено Mojang Studios и Microsoft.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ THREE.JS ============ -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ============================================================
+   1. ИНИЦИАЛИЗАЦИЯ СЦЕНЫ
+   ============================================================ */
+const canvas = document.getElementById('globe');
+const wrap   = canvas.parentElement;
+const loadingEl = document.getElementById('globeLoading');
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const scene  = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+camera.position.set(0, 0.55, 4.3);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.enablePan = false;
+controls.rotateSpeed = 0.55;
+controls.zoomSpeed = 0.7;
+controls.minDistance = 2.7;
+controls.maxDistance = 7;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.45;
+controls.target.set(0, 0, 0);
+
+function resize() {
+  const w = wrap.clientWidth || 1;
+  const h = wrap.clientHeight || 1;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(wrap);
+resize();
+
+/* ============================================================
+   2. СВЕТ
+   ============================================================ */
+scene.add(new THREE.AmbientLight(0xffffff, 1.05));
+const key = new THREE.DirectionalLight(0xffffff, 1.5);
+key.position.set(5, 3, 5);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x8fd3ff, 0.55);
+fill.position.set(-5, -2, -4);
+scene.add(fill);
+
+/* ============================================================
+   3. ЗВЁЗДЫ
+   ============================================================ */
+(function stars() {
+  const count = 1100;
+  const pos = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const r = 14 + Math.random() * 34;
+    const t = Math.random() * Math.PI * 2;
+    const p = Math.acos(2 * Math.random() - 1);
+    pos[i * 3]     = r * Math.sin(p) * Math.cos(t);
+    pos[i * 3 + 1] = r * Math.cos(p);
+    pos[i * 3 + 2] = r * Math.sin(p) * Math.sin(t);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.PointsMaterial({
+    color: 0xa9c9e8, size: 0.09, sizeAttenuation: true,
+    transparent: true, opacity: 0.75, depthWrite: false
+  });
+  const pts = new THREE.Points(g, m);
+  pts.name = 'stars';
+  scene.add(pts);
+  window.__stars = pts;
+})();
+
+/* ============================================================
+   4. ГРУППА ГЛОБУСА + АТМОСФЕРА
+   ============================================================ */
+const globeGroup = new THREE.Group();
+globeGroup.rotation.z = 0.32; // наклон оси
+scene.add(globeGroup);
+
+// тёмная подложка, чтобы не просвечивали звёзды через щели
+const core = new THREE.Mesh(
+  new THREE.SphereGeometry(0.965, 48, 48),
+  new THREE.MeshBasicMaterial({ color: 0x050d12 })
+);
+globeGroup.add(core);
+
+// атмосферное свечение
+const glowMat = new THREE.ShaderMaterial({
+  vertexShader: `
+    varying vec3 vNormal;
+    void main(){
+      vNormal = normalize(normalMatrix * normal);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }`,
+  fragmentShader: `
+    varying vec3 vNormal;
+    void main(){
+      float intensity = pow(0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
+      gl_FragColor = vec4(0.32, 0.85, 0.58, 1.0) * intensity;
+    }`,
+  blending: THREE.AdditiveBlending,
+  side: THREE.BackSide,
+  transparent: true,
+  depthWrite: false
+});
+globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.22, 48, 48), glowMat));
+
+/* ============================================================
+   5. ПОСТРОЙКА ВОКСЕЛЬНОГО ГЛОБУСА
+   ============================================================ */
+const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+
+function buildGlobe(sampleColor) {
+  const N = window.innerWidth < 760 ? 6800 : 14500;
+  const RADIUS = 1;
+  const cubeSize = 2 * Math.sqrt(Math.PI / N) * 1.34;
+
+  const geo = new THREE.BoxGeometry(1, 1, 1);
+  const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+  const mesh = new THREE.InstancedMesh(geo, mat, N);
+
+  const dummy = new THREE.Object3D();
+  const color = new THREE.Color();
+  const hsl = { h: 0, s: 0, l: 0 };
+
+  for (let i = 0; i < N; i++) {
+    // равномерное распределение точек по сфере (спираль Фибоначчи)
+    const y  = 1 - (i / (N - 1)) * 2;
+    const rr = Math.sqrt(Math.max(0, 1 - y * y));
+    const th = i * GOLDEN;
+    const x  = Math.cos(th) * rr;
+    const z  = Math.sin(th) * rr;
+
+    const lat = Math.asin(Math.max(-1, Math.min(1, y)));
+    const lon = Math.atan2(z, x);
+
+    const [r, g, b] = sampleColor(lat, lon);
+    color.setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
+
+    // лёгкая стилизация: чуть больше насыщенности и случайный шум
+    color.getHSL(hsl);
+    color.setHSL(
+      hsl.h,
+      Math.min(1, hsl.s * 1.18),
+      Math.min(1, hsl.l * 1.08 + 0.015)
+    );
+
+    dummy.position.set(x, y, z).multiplyScalar(RADIUS);
+    dummy.rotation.set(0, 0, 0);
+    dummy.scale.setScalar(cubeSize);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(i, dummy.matrix);
+    mesh.setColorAt(i, color);
+  }
+
+  mesh.instanceMatrix.needsUpdate = true;
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+
+  globeGroup.add(mesh);
+  loadingEl.classList.add('hide');
+  canvas.classList.add('ready');
+}
+
+/* ---- сэмплирование пикселя из эквиректангулярной карты ---- */
+function makeSampler(data, w, h) {
+  return (lat, lon) => {
+    let px = Math.floor(((lon + Math.PI) / (Math.PI * 2)) * w);
+    let py = Math.floor(((Math.PI / 2 - lat) / Math.PI) * h);
+    px = Math.min(w - 1, Math.max(0, px));
+    py = Math.min(h - 1, Math.max(0, py));
+    const i = (py * w + px) * 4;
+    return [data[i], data[i + 1], data[i + 2]];
+  };
+}
+
+/* ============================================================
+   6. ЗАГРУЗКА ТЕКСТУРЫ ЗЕМЛИ (с фолбэком)
+   ============================================================ */
+const TEXTURE_URL = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg';
+
+function textureToSampler(texture) {
+  const img = texture.image;
+  const w = img.width, h = img.height;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, w, h);
+  const data = ctx.getImageData(0, 0, w, h).data;
+  return makeSampler(data, w, h);
+}
+
+new THREE.TextureLoader()
+  .setCrossOrigin('anonymous')
+  .load(
+    TEXTURE_URL,
+    tex => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      try {
+        buildGlobe(textureToSampler(tex));
+      } catch (e) {
+        console.warn('CORS/чтение текстуры не удалось, включаю процедурный фолбэк', e);
+        buildGlobe(proceduralSampler());
+      }
+    },
+    undefined,
+    () => {
+      console.warn('Текстура недоступна, включаю процедурный фолбэк');
+      buildGlobe(proceduralSampler());
+    }
+  );
+
+/* ---- процедурная «планета» на случай, если CDN недоступен ---- */
+function proceduralSampler() {
+  const W = 512, H = 256;
+  const grids = [4, 8, 16, 32, 64].map(size => {
+    const g = new Float32Array(size * size);
+    for (let i = 0; i < g.length; i++) g[i] = Math.random();
+    return { size, g };
+  });
+
+  function sampleGrid({ size, g }, fx, fy) {
+    const x = fx * size, y = fy * size;
+    const x0 = Math.floor(x), y0 = Math.floor(y);
+    const tx = x - x0, ty = y - y0;
+    const x1 = (x0 + 1) % size, y1 = (y0 + 1) % size;
+    const a = g[(y0 % size) * size + (x0 % size)];
+    const b = g[(y0 % size) * size + x1];
+    const c = g[y1 * size + (x0 % size)];
+    const d = g[y1 * size + x1];
+    const sx = tx * tx * (3 - 2 * tx);
+    const sy = ty * ty * (3 - 2 * ty);
+    return (a * (1 - sx) + b * sx) * (1 - sy) + (c * (1 - sx) + d * sx) * sy;
+  }
+
+  return (lat, lon) => {
+    const u = (lon + Math.PI) / (Math.PI * 2);
+    const v = (Math.PI / 2 - lat) / Math.PI;
+    let n = 0, amp = 1, sum = 0;
+    for (const grid of grids) {
+      n += sampleGrid(grid, u, v) * amp;
+      sum += amp;
+      amp *= 0.52;
+    }
+    n /= sum;
+
+    const polar = Math.abs(lat) / (Math.PI / 2);
+    if (polar > 0.86) return [232, 240, 246];               // полярные шапки
+    if (n < 0.47) {                                          // океан
+      const d = n / 0.47;
+      return [10 + d * 26, 32 + d * 46, 76 + d * 62];
+    }
+    const t = (n - 0.47) / 0.53;                             // суша
+    if (t < 0.18) return [196, 186, 140];                    // пляжи
+    if (t < 0.62) return [58 + t * 40, 120 + t * 40, 62];
+    return [126 + t * 40, 122 + t * 34, 96];                 // горы
+  };
+}
+
+/* ============================================================
+   7. АНИМАЦИЯ
+   ============================================================ */
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  if (window.__stars) window.__stars.rotation.y += 0.00022;
+  renderer.render(scene, camera);
+}
+animate();
+
+/* ============================================================
+   8. КОПИРОВАНИЕ IP
+   ============================================================ */
+const ipBtn  = document.getElementById('ipBtn');
+const ipCopy = document.getElementById('ipCopy');
+const IP = 'play.earth1to1.world';
+
+ipBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(IP);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = IP;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  ipBtn.classList.add('copied');
+  ipCopy.textContent = 'СКОПИРОВАНО ✓';
+  clearTimeout(ipBtn._t);
+  ipBtn._t = setTimeout(() => {
+    ipBtn.classList.remove('copied');
+    ipCopy.textContent = 'КОПИРОВАТЬ';
+  }, 2000);
+});
+
+/* ============================================================
+   9. МИКРО-ЭФФЕКТ: подсветка карточек за курсором
+   ============================================================ */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
+</script>
+
+</body></html>
